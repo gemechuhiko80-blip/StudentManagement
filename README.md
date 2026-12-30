@@ -22,7 +22,7 @@ PHP and MySQL student-management app for local XAMPP, Apache/PHP/MySQL hosting, 
 4. Set the database values in `config\Database.local.php`. Set the admin phone and Telegram username in `config\AdminContact.php`.
 5. Open `http://localhost/StudentManagement/`.
 
-`Database.local.php` and `AdminContact.php` are local-only and excluded from Git and the Docker image. Alternatively, use `SMS_DB_HOST`, `SMS_DB_PORT`, `SMS_DB_NAME`, `SMS_DB_USER`, `SMS_DB_PASSWORD`, and `SMS_DB_CHARSET`. Local XAMPP uses file-based PHP sessions and local profile-photo files by default.
+`Database.local.php` and `AdminContact.php` are local-only and excluded from Git and the Docker image. Alternatively, use `SMS_DB_HOST`, `SMS_DB_PORT`, `SMS_DB_NAME`, `SMS_DB_USER`, `SMS_DB_PASSWORD`, `SMS_DB_CHARSET`, and `SMS_DB_SSL_CA`. Local XAMPP uses file-based PHP sessions and local profile-photo files by default.
 
 ## Existing database
 
@@ -43,6 +43,8 @@ Before deploying:
    - `SMS_DB_USER`
    - `SMS_DB_PASSWORD`
    - `SMS_DB_CHARSET` (optional; defaults to `utf8mb4`)
+   - `SMS_DB_SSL=1` (enables TLS; Vercel also enables TLS automatically)
+   - `SMS_DB_SSL_CA` (optional CA certificate path if the provider uses a non-system CA)
    - `SMS_SESSION_STORAGE=database`
    - `SMS_PROFILE_IMAGE_STORAGE=database`
 4. Optionally configure `SMS_ADMIN_PHONE` and `SMS_ADMIN_TELEGRAM_USERNAME` for the teacher-to-admin contact page.

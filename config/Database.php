@@ -19,6 +19,7 @@ $user = $databaseConfig['username'] ?? getenv('SMS_DB_USER');
 $pass = $databaseConfig['password'] ?? getenv('SMS_DB_PASSWORD');
 $charset = $databaseConfig['charset'] ?? getenv('SMS_DB_CHARSET');
 $port = $databaseConfig['port'] ?? getenv('SMS_DB_PORT');
+$sslCa = $databaseConfig['ssl_ca'] ?? getenv('SMS_DB_SSL_CA');
 
 if (
     getenv('VERCEL') === '1' &&
@@ -60,6 +61,20 @@ $options = [
     PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
     PDO::ATTR_EMULATE_PREPARES => false,
 ];
+
+if (getenv('VERCEL') === '1' || getenv('SMS_DB_SSL') === '1') {
+    if (!is_string($sslCa) || $sslCa === '') {
+        $sslCa = '/etc/ssl/certs/ca-certificates.crt';
+    }
+
+    if (!is_file($sslCa) || !is_readable($sslCa)) {
+        http_response_code(500);
+        exit('The configured MySQL TLS CA certificate is missing or unreadable.');
+    }
+
+    $options[PDO::MYSQL_ATTR_SSL_CA] = $sslCa;
+    $options[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = true;
+}
 
 try {
     $pdo = new PDO($dsn, $user, $pass, $options);
