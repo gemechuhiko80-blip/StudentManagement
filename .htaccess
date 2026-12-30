@@ -1,0 +1,8 @@
+Options -Indexes
+
+RewriteEngine On
+RewriteRule (^|/)\.git(?:/|$) - [F,L]
+
+<FilesMatch "\.(sql|log|ini|bak|old|env)$">
+    Require all denied
+</FilesMatch>

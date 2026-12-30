@@ -1,0 +1,3 @@
+<FilesMatch "^(Database|Database\.local|AdminContact|AdminContact\.example)\.php$">
+    Require all denied
+</FilesMatch>

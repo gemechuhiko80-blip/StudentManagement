@@ -1,0 +1,15 @@
+# Local contact details
+/config/AdminContact.php
+/config/Database.local.php
+
+# User-uploaded or personally identifying images
+/config/includes/databse/assest/profile-uploads/
+/config/includes/databse/assest/admin-profile.png
+/config/includes/databse/assest/student-campus-background.jpg
+/config/includes/databse/assest/arsi-university-logo.png
+
+# Local environment and runtime files
+.env
+.env.*
+!.env.example
+*.log

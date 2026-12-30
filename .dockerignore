@@ -1,0 +1,16 @@
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+config/Database.local.php
+config/AdminContact.php
+config/includes/databse/assest/profile-uploads/
+config/includes/databse/assest/admin-profile.png
+config/includes/databse/assest/student-campus-background.jpg
+config/includes/databse/assest/arsi-university-logo.png
+config/includes/databse/migrations/
+config/includes/databse/sheme.sql
+*.sql
+*.log
+README.md
